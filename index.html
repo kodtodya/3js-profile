@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Avadhut Lele — Principal Software Engineer. Distributed Systems, Kafka, Apache Camel, GenAI, Cloud-Native Architecture. Pune, India.">
+<meta property="og:title" content="Avadhut Lele · kodtodya">
+<meta property="og:description" content="Principal Software Engineer · Distributed Systems · GenAI · Cloud-Native">
+<meta name="theme-color" content="#000008">
+<title>Avadhut Lele · kodtodya · Principal Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS & RESET
+   ============================================================ */
+:root {
+  --bg:        #000008;
+  --bg2:       #03040f;
+  --surface:   #080b1a;
+  --surface2:  #0c1025;
+  --border:    rgba(99,179,237,0.08);
+  --border2:   rgba(99,179,237,0.15);
+  --cyan:      #00d9ff;
+  --cyan2:     #00a8c8;
+  --purple:    #7c3aed;
+  --purple2:   #a855f7;
+  --green:     #00ff88;
+  --orange:    #ff6b35;
+  --text:      #e2e8f8;
+  --text2:     #8892a4;
+  --text3:     #4a5568;
+  --glow-c:    rgba(0,217,255,0.15);
+  --glow-p:    rgba(124,58,237,0.12);
+  --ff-display:'Syne', sans-serif;
+  --ff-mono:   'JetBrains Mono', monospace;
+  --ff-body:   'Outfit', sans-serif;
+  --ease-out:  cubic-bezier(0.22,1,0.36,1);
+  --ease-in:   cubic-bezier(0.64,0,0.78,0);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-body);
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:rgba(0,217,255,0.2);color:#fff}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:none;border:none;background:none;font:inherit;color:inherit}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s,width 0.3s,height 0.3s,opacity 0.3s;
+  mix-blend-mode:screen;
+}
+#cursor-aura{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(0,217,255,0.3);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.18s var(--ease-out),width 0.4s,height 0.4s;
+}
+#cursor-trail{
+  position:fixed;width:200px;height:200px;
+  border-radius:50%;pointer-events:none;z-index:9997;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(0,217,255,0.04) 0%,transparent 70%);
+  transition:transform 0.4s var(--ease-out);
+}
+body.hovering #cursor{width:16px;height:16px;background:transparent;border:1px solid var(--cyan);}
+body.hovering #cursor-aura{width:60px;height:60px;border-color:rgba(0,217,255,0.5);}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:2px}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  background:linear-gradient(to bottom,rgba(0,0,8,0.9) 0%,transparent 100%);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s,background 0.3s;
+}
+#nav.scrolled{
+  border-bottom-color:var(--border);
+  background:rgba(0,0,8,0.95);
+}
+.nav-brand{
+  font-family:var(--ff-mono);font-size:0.75rem;
+  letter-spacing:0.2em;color:var(--cyan);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-brand::before{
+  content:'';width:8px;height:8px;background:var(--cyan);
+  border-radius:50%;animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,0.4)}
+  50%{box-shadow:0 0 0 6px transparent}
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-family:var(--ff-mono);font-size:0.65rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text2);transition:color 0.2s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;right:100%;
+  height:1px;background:var(--cyan);transition:right 0.3s var(--ease-out);
+}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a:hover::after{right:0}
+.nav-status{
+  font-family:var(--ff-mono);font-size:0.6rem;
+  letter-spacing:0.1em;color:var(--text3);
+  display:flex;align-items:center;gap:8px;
+}
+.status-dot{
+  width:6px;height:6px;background:var(--green);
+  border-radius:50%;animation:pulse-dot 1.5s infinite;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero{
+  position:relative;height:100vh;min-height:700px;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 48px 80px;
+  overflow:hidden;
+}
+#hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:var(--ff-mono);font-size:0.65rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;
+  opacity:0;animation:reveal-up 0.7s 0.4s var(--ease-out) forwards;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--cyan)}
+.hero-name{
+  font-family:var(--ff-display);
+  font-size:clamp(3.5rem,10vw,9rem);
+  font-weight:800;line-height:0.88;
+  letter-spacing:-0.04em;
+  opacity:0;animation:reveal-up 0.9s 0.6s var(--ease-out) forwards;
+}
+.hero-name .accent{
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--purple2) 60%,var(--cyan) 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.hero-role{
+  font-family:var(--ff-display);font-weight:500;
+  font-size:clamp(1rem,2.5vw,1.8rem);
+  color:var(--text2);margin-top:16px;
+  letter-spacing:-0.01em;
+  opacity:0;animation:reveal-up 0.7s 0.8s var(--ease-out) forwards;
+}
+.hero-rotate-wrap{
+  display:inline-flex;align-items:center;gap:12px;
+  background:rgba(0,217,255,0.05);border:1px solid var(--border2);
+  padding:6px 16px;border-radius:4px;margin-top:12px;
+  backdrop-filter:blur(8px);
+  opacity:0;animation:reveal-up 0.7s 1s var(--ease-out) forwards;
+}
+.hero-rotate-label{font-family:var(--ff-mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.1em}
+.hero-rotate{
+  font-family:var(--ff-mono);font-size:0.7rem;color:var(--cyan);
+  letter-spacing:0.08em;overflow:hidden;height:1.2em;position:relative;
+}
+.hero-rotate-items{
+  display:flex;flex-direction:column;
+  animation:rotate-words 8s ease infinite;
+}
+.hero-rotate-items span{height:1.2em;display:block;white-space:nowrap}
+@keyframes rotate-words{
+  0%,18%{transform:translateY(0)}
+  22%,38%{transform:translateY(-1.2em)}
+  42%,58%{transform:translateY(-2.4em)}
+  62%,78%{transform:translateY(-3.6em)}
+  82%,98%{transform:translateY(-4.8em)}
+  100%{transform:translateY(0)}
+}
+.hero-ctas{
+  display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;
+  opacity:0;animation:reveal-up 0.7s 1.2s var(--ease-out) forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-mono);font-size:0.7rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:14px 28px;
+  background:var(--cyan);color:#000;
+  transition:box-shadow 0.3s,transform 0.2s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-primary:hover{
+  box-shadow:0 0 30px rgba(0,217,255,0.5);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-mono);font-size:0.7rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:13px 27px;
+  border:1px solid var(--border2);color:var(--text2);
+  transition:border-color 0.3s,color 0.3s,box-shadow 0.3s,transform 0.2s;
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{
+  border-color:var(--cyan);color:var(--cyan);
+  box-shadow:0 0 20px rgba(0,217,255,0.1);
+  transform:translateY(-2px);
+}
+.hero-bottom-bar{
+  position:absolute;bottom:32px;right:48px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 1s 2s forwards;
+}
+.hero-bottom-bar span{
+  font-family:var(--ff-mono);font-size:0.55rem;
+  letter-spacing:0.2em;color:var(--text3);writing-mode:vertical-rl;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--cyan),transparent);animation:scroll-pulse 2s ease infinite}
+@keyframes scroll-pulse{0%,100%{opacity:1}50%{opacity:0.2}}
+
+/* System metrics HUD */
+.hero-hud{
+  position:absolute;top:50%;right:48px;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:16px;
+  opacity:0;animation:reveal-right 0.8s 1.6s var(--ease-out) forwards;
+}
+.hud-metric{
+  background:rgba(8,11,26,0.7);border:1px solid var(--border);
+  padding:12px 16px;backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;gap:4px;min-width:140px;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+}
+.hud-label{font-family:var(--ff-mono);font-size:0.5rem;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase}
+.hud-value{font-family:var(--ff-mono);font-size:1rem;color:var(--cyan);font-weight:500}
+.hud-sub{font-family:var(--ff-mono);font-size:0.55rem;color:var(--text3)}
+.hud-bar{height:2px;background:var(--border);margin-top:6px;border-radius:1px;overflow:hidden}
+.hud-fill{height:100%;background:var(--cyan);border-radius:1px;width:0;transition:width 1s 2s var(--ease-out)}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes reveal-up{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes reveal-right{
+  from{opacity:0;transform:translate(24px,-50%)}
+  to{opacity:1;transform:translate(0,-50%)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes counter-spin{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+section{position:relative;z-index:1}
+.section-pad{padding:120px 48px}
+.section-label{
+  font-family:var(--ff-mono);font-size:0.62rem;
+  letter-spacing:0.3em;text-transform:uppercase;color:var(--cyan);
+  margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'//'}
+.section-title{
+  font-family:var(--ff-display);font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.03em;
+  margin-bottom:16px;
+}
+.section-sub{
+  font-size:1rem;line-height:1.8;color:var(--text2);
+  max-width:560px;
+}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s var(--ease-out),transform 0.8s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.8s var(--ease-out),transform 0.8s var(--ease-out)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.8s var(--ease-out),transform 0.8s var(--ease-out)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger > *{opacity:0;transform:translateY(24px);transition:opacity 0.6s var(--ease-out),transform 0.6s var(--ease-out)}
+.stagger.visible > *:nth-child(1){opacity:1;transform:translateY(0);transition-delay:0s}
+.stagger.visible > *:nth-child(2){opacity:1;transform:translateY(0);transition-delay:0.1s}
+.stagger.visible > *:nth-child(3){opacity:1;transform:translateY(0);transition-delay:0.2s}
+.stagger.visible > *:nth-child(4){opacity:1;transform:translateY(0);transition-delay:0.3s}
+.stagger.visible > *:nth-child(5){opacity:1;transform:translateY(0);transition-delay:0.4s}
+.stagger.visible > *:nth-child(6){opacity:1;transform:translateY(0);transition-delay:0.5s}
+.stagger.visible > *:nth-child(n+7){opacity:1;transform:translateY(0);transition-delay:0.6s}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+#about{
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-philosophy{margin-top:32px}
+.philosophy-item{
+  padding:24px 0;border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;
+}
+.phil-num{
+  font-family:var(--ff-mono);font-size:0.6rem;color:var(--cyan);
+  opacity:0.5;padding-top:4px;
+}
+.phil-content{}
+.phil-title{
+  font-family:var(--ff-display);font-size:1.1rem;font-weight:600;
+  margin-bottom:6px;letter-spacing:-0.01em;
+}
+.phil-body{font-size:0.88rem;line-height:1.8;color:var(--text2)}
+
+/* Stats grid */
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:var(--border);border:1px solid var(--border);
+  margin-top:24px;
+}
+.stat-block{
+  background:var(--surface);padding:28px 24px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.stat-n{
+  font-family:var(--ff-display);font-size:2.5rem;font-weight:800;
+  color:var(--cyan);line-height:1;letter-spacing:-0.03em;
+}
+.stat-l{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase}
+.stat-d{font-size:0.82rem;color:var(--text2);margin-top:4px}
+
+/* ============================================================
+   EXPERIENCE SECTION
+   ============================================================ */
+#experience{background:var(--bg)}
+.exp-timeline{margin-top:64px;position:relative}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--cyan),transparent);
+}
+.exp-item{
+  padding:48px 0 48px 48px;position:relative;
+  border-bottom:1px solid var(--border);
+}
+.exp-item::before{
+  content:'';position:absolute;left:-4px;top:56px;
+  width:9px;height:9px;background:var(--bg);
+  border:1px solid var(--cyan);border-radius:50%;
+}
+.exp-item.current::before{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.exp-meta{}
+.exp-role{font-family:var(--ff-display);font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:4px}
+.exp-company{
+  font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.1em;
+  color:var(--cyan);text-transform:uppercase;
+}
+.exp-period{
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.08em;
+  color:var(--text3);text-align:right;
+  background:var(--surface);border:1px solid var(--border);
+  padding:6px 14px;
+}
+.exp-body{font-size:0.9rem;line-height:1.8;color:var(--text2);margin-bottom:20px;max-width:700px}
+.exp-impact{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.impact-chip{
+  font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.08em;
+  padding:5px 12px;background:rgba(0,217,255,0.06);
+  border:1px solid rgba(0,217,255,0.15);color:var(--cyan);
+}
+.exp-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tech-badge{
+  font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.05em;
+  padding:4px 10px;background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);
+}
+
+/* ============================================================
+   PROJECTS SECTION
+   ============================================================ */
+#projects{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  border-top:1px solid var(--border);
+}
+.projects-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  margin-top:64px;
+}
+.project-card{
+  background:var(--surface);position:relative;overflow:hidden;
+  padding:40px 36px;
+  transition:background 0.3s,transform 0.4s var(--ease-out);
+  cursor:none;
+}
+.project-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,217,255,0.06),transparent 60%);
+  opacity:0;transition:opacity 0.4s;
+}
+.project-card:hover::before{opacity:1}
+.project-card:hover{background:var(--surface2)}
+.project-card.featured{grid-column:span 2}
+.project-num{
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.2em;
+  color:var(--text3);margin-bottom:20px;display:flex;justify-content:space-between;
+}
+.project-scale{
+  font-family:var(--ff-mono);font-size:0.55rem;
+  color:var(--cyan);letter-spacing:0.1em;
+}
+.project-title{
+  font-family:var(--ff-display);font-size:1.6rem;font-weight:700;
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+.project-card.featured .project-title{font-size:2.2rem}
+.project-problem{
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.08em;
+  color:var(--text3);text-transform:uppercase;margin-bottom:8px;
+}
+.project-body{font-size:0.88rem;line-height:1.8;color:var(--text2);margin-bottom:24px}
+.project-arch{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;
+  padding-top:16px;border-top:1px solid var(--border);
+}
+.arch-node{
+  font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.05em;
+  padding:4px 10px;border:1px solid var(--border);color:var(--text3);
+  transition:border-color 0.2s,color 0.2s;
+}
+.project-card:hover .arch-node{border-color:rgba(0,217,255,0.2);color:var(--text2)}
+.project-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);margin-top:24px;
+}
+.metric-cell{
+  background:var(--surface);padding:16px;text-align:center;
+}
+.metric-v{
+  font-family:var(--ff-display);font-size:1.6rem;font-weight:700;
+  color:var(--cyan);letter-spacing:-0.03em;
+}
+.metric-l{font-family:var(--ff-mono);font-size:0.55rem;letter-spacing:0.1em;color:var(--text3);margin-top:4px}
+.project-link{
+  position:absolute;top:24px;right:24px;
+  width:32px;height:32px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;color:var(--text3);
+  transition:border-color 0.3s,color 0.3s,transform 0.3s;
+}
+.project-card:hover .project-link{border-color:var(--cyan);color:var(--cyan);transform:rotate(45deg)}
+
+/* ============================================================
+   SYSTEM DESIGN LAB
+   ============================================================ */
+#sysdesign{
+  background:var(--bg2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.sysdesign-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px;
+}
+.patterns-list{display:flex;flex-direction:column;gap:2px}
+.pattern-item{
+  background:var(--surface);padding:24px 28px;
+  border-left:2px solid transparent;
+  transition:border-color 0.3s,background 0.3s;
+  cursor:none;
+}
+.pattern-item:hover,.pattern-item.active{
+  border-left-color:var(--cyan);background:var(--surface2);
+}
+.pattern-title{
+  font-family:var(--ff-display);font-size:1rem;font-weight:600;
+  margin-bottom:6px;letter-spacing:-0.01em;
+}
+.pattern-desc{font-size:0.83rem;line-height:1.7;color:var(--text2)}
+.pattern-tag{
+  font-family:var(--ff-mono);font-size:0.55rem;letter-spacing:0.1em;
+  color:var(--purple2);margin-top:8px;
+}
+
+/* Flow canvas */
+#flow-canvas{
+  width:100%;aspect-ratio:1.2;
+  border:1px solid var(--border);background:var(--surface);
+}
+
+/* ============================================================
+   GENAI SECTION
+   ============================================================ */
+#genai{background:var(--bg)}
+.genai-canvas-wrap{
+  position:relative;margin-top:64px;
+  height:420px;border:1px solid var(--border);
+  background:var(--surface);overflow:hidden;
+}
+#genai-canvas{position:absolute;inset:0;width:100%;height:100%}
+.genai-labels{
+  position:absolute;inset:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.genai-stack{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px;
+}
+.genai-block{
+  background:var(--surface);padding:24px 20px;
+  transition:background 0.3s;
+}
+.genai-block:hover{background:var(--surface2)}
+.genai-block-icon{font-size:1.4rem;margin-bottom:12px}
+.genai-block-title{
+  font-family:var(--ff-display);font-size:0.95rem;font-weight:600;
+  margin-bottom:6px;
+}
+.genai-block-body{font-size:0.82rem;line-height:1.7;color:var(--text2)}
+
+/* ============================================================
+   SKILLS / CONSTELLATION
+   ============================================================ */
+#skills{
+  background:var(--bg2);border-top:1px solid var(--border);
+}
+#skills-canvas{width:100%;height:500px;cursor:none}
+.skills-legend{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px;
+}
+.legend-cat{
+  background:var(--surface);padding:20px 24px;
+}
+.legend-cat-title{
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.legend-cat-title::before{content:'';width:8px;height:1px;background:var(--cyan)}
+.legend-items{display:flex;flex-wrap:wrap;gap:6px}
+.legend-item{
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.05em;
+  padding:4px 10px;border:1px solid var(--border);color:var(--text2);
+  transition:border-color 0.2s,color 0.2s;
+}
+.legend-item:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ============================================================
+   BLOG SECTION
+   ============================================================ */
+#blog{background:var(--bg);border-top:1px solid var(--border)}
+.blog-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  margin-top:64px;
+}
+.blog-card{
+  background:var(--surface);padding:36px 32px;
+  position:relative;overflow:hidden;
+  transition:background 0.3s,transform 0.4s var(--ease-out);
+  cursor:none;
+}
+.blog-card:hover{background:var(--surface2);transform:translateY(-4px)}
+.blog-card-accent{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s var(--ease-out);
+}
+.blog-card:hover .blog-card-accent{transform:scaleX(1)}
+.blog-tag{
+  font-family:var(--ff-mono);font-size:0.55rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.blog-card-title{
+  font-family:var(--ff-display);font-size:1.15rem;font-weight:600;
+  letter-spacing:-0.01em;margin-bottom:12px;line-height:1.3;
+}
+.blog-excerpt{font-size:0.83rem;line-height:1.75;color:var(--text2)}
+.blog-footer{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.blog-date{font-family:var(--ff-mono);font-size:0.55rem;letter-spacing:0.1em;color:var(--text3)}
+.blog-arrow{
+  width:24px;height:24px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;color:var(--text3);
+  transition:border-color 0.2s,color 0.2s,transform 0.3s;
+}
+.blog-card:hover .blog-arrow{border-color:var(--cyan);color:var(--cyan);transform:rotate(-45deg)}
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+#contact{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.terminal{
+  background:var(--bg);border:1px solid var(--border);
+  font-family:var(--ff-mono);font-size:0.78rem;
+  overflow:hidden;
+}
+.terminal-bar{
+  background:var(--surface);padding:12px 16px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-dot:nth-child(1){background:#ff5f57}
+.terminal-dot:nth-child(2){background:#ffbd2e}
+.terminal-dot:nth-child(3){background:#28ca42}
+.terminal-title{
+  font-size:0.6rem;letter-spacing:0.1em;color:var(--text3);
+  margin-left:auto;margin-right:auto;
+}
+.terminal-body{padding:24px;min-height:280px}
+.t-line{
+  display:flex;gap:8px;margin-bottom:10px;line-height:1.5;
+}
+.t-prompt{color:var(--cyan)}
+.t-cmd{color:var(--text)}
+.t-output{color:var(--text2);margin-left:16px}
+.t-output.green{color:var(--green)}
+.t-output.cyan{color:var(--cyan)}
+.t-cursor{
+  display:inline-block;width:8px;height:14px;
+  background:var(--cyan);animation:blink 1s step-end infinite;vertical-align:middle;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.contact-links{display:flex;flex-direction:column;gap:2px;margin-top:16px}
+.contact-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;background:var(--surface);
+  border:1px solid var(--border);
+  transition:border-color 0.3s,background 0.3s;
+}
+.contact-link:hover{border-color:var(--border2);background:var(--surface2)}
+.cl-label{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase}
+.cl-value{font-size:0.9rem;color:var(--text)}
+.cl-arrow{color:var(--text3);transition:transform 0.3s,color 0.3s}
+.contact-link:hover .cl-arrow{transform:translate(4px,-4px);color:var(--cyan)}
+
+.availability-card{
+  background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.15);
+  padding:20px 24px;margin-top:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.avail-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse-dot 1.5s infinite;flex-shrink:0}
+.avail-text{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.08em;color:var(--green)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  padding:32px 48px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-brand{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.15em;color:var(--text3)}
+.footer-brand span{color:var(--cyan)}
+.footer-right{display:flex;gap:24px}
+.footer-right a{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--text3);transition:color 0.2s}
+.footer-right a:hover{color:var(--cyan)}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader{
+  position:fixed;inset:0;z-index:9000;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transition:opacity 0.6s var(--ease-out),visibility 0.6s;
+}
+#loader.out{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:var(--ff-display);font-size:2rem;font-weight:800;
+  color:var(--cyan);letter-spacing:-0.04em;
+}
+.loader-bar{width:200px;height:1px;background:var(--border);position:relative;overflow:hidden}
+.loader-fill{
+  position:absolute;top:0;left:0;height:100%;
+  background:var(--cyan);width:0;
+  animation:load-fill 1.5s var(--ease-out) forwards;
+}
+@keyframes load-fill{to{width:100%}}
+.loader-pct{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--text3)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .about-grid,.sysdesign-grid,.contact-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.featured{grid-column:span 1}
+  .skills-legend{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .genai-stack{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  #nav{padding:16px 24px}
+  .nav-links,.nav-status{display:none}
+  .section-pad{padding:80px 24px}
+  #hero{padding:0 24px 64px}
+  .hero-hud{display:none}
+  .hero-bottom-bar{right:24px}
+  .hero-stats{flex-direction:column;gap:20px}
+  .blog-grid{grid-template-columns:1fr}
+  .skills-legend{grid-template-columns:1fr}
+  .genai-stack{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center}
+  .footer-right{justify-content:center}
+  .about-stats{grid-template-columns:1fr}
+  .project-metrics{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">kodtodya</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-pct" id="loader-pct">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-aura"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">kodtodya.github.io</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#sysdesign">Systems</a></li>
+    <li><a href="#genai">GenAI</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#blog">Insights</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    <span>Available · Pune, India</span>
+  </div>
+</nav>
+
+<!-- ========================================================
+     HERO
+     ======================================================== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-hud">
+    <div class="hud-metric">
+      <div class="hud-label">Throughput</div>
+      <div class="hud-value" id="hud-throughput">—</div>
+      <div class="hud-sub">msgs / sec</div>
+      <div class="hud-bar"><div class="hud-fill" style="--w:82%"></div></div>
+    </div>
+    <div class="hud-metric">
+      <div class="hud-label">Latency P99</div>
+      <div class="hud-value" id="hud-latency">—</div>
+      <div class="hud-sub">milliseconds</div>
+      <div class="hud-bar"><div class="hud-fill" style="--w:60%"></div></div>
+    </div>
+    <div class="hud-metric">
+      <div class="hud-label">Uptime</div>
+      <div class="hud-value">99.97%</div>
+      <div class="hud-sub">last 90 days</div>
+      <div class="hud-bar"><div class="hud-fill" style="--w:99%"></div></div>
+    </div>
+  </div>
+
+  <div class="hero-eyebrow">Principal Software Engineer · Distributed Systems · GenAI</div>
+  <h1 class="hero-name">AVADHUT<br><span class="accent">LELE</span></h1>
+  <div class="hero-role">
+    Architecture at Scale —
+    <div class="hero-rotate-wrap">
+      <span class="hero-rotate-label">currently:</span>
+      <div class="hero-rotate">
+        <div class="hero-rotate-items">
+          <span>Distributed Systems</span>
+          <span>Apache Kafka</span>
+          <span>GenAI Pipelines</span>
+          <span>Cloud-Native Arch</span>
+          <span>Apache Camel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View Architecture Work ↗</a>
+    <a href="https://github.com/kodtodya" target="_blank" class="btn-ghost">GitHub</a>
+    <a href="#contact" class="btn-ghost">Let's Connect</a>
+  </div>
+  <div class="hero-bottom-bar">
+    <div class="scroll-line"></div>
+    <span>explore</span>
+  </div>
+</section>
+
+<!-- ========================================================
+     ABOUT
+     ======================================================== -->
+<section id="about" class="section-pad">
+  <div class="section-label reveal">about</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title reveal">I Build Systems<br>That Don't Break.</h2>
+      <p class="section-sub reveal" style="transition-delay:0.1s">
+        14+ years engineering the connective tissue of enterprise platforms. I think in distributed graphs, design for failure, and architect for the traffic you haven't yet seen.
+      </p>
+      <div class="about-philosophy stagger reveal" style="margin-top:32px">
+        <div class="philosophy-item">
+          <div class="phil-num">01</div>
+          <div class="phil-content">
+            <div class="phil-title">Design for Failure, Not Success</div>
+            <p class="phil-body">Every distributed system will fail. The question is whether failure is graceful or catastrophic. I design circuit breakers, bulkheads, and fallback strategies before writing the happy path.</p>
+          </div>
+        </div>
+        <div class="philosophy-item">
+          <div class="phil-num">02</div>
+          <div class="phil-content">
+            <div class="phil-title">Events Over Commands</div>
+            <p class="phil-body">Choreography scales where orchestration bottlenecks. Event-driven architectures with Kafka create temporal decoupling that lets systems evolve independently — a superpower at enterprise scale.</p>
+          </div>
+        </div>
+        <div class="philosophy-item">
+          <div class="phil-num">03</div>
+          <div class="phil-content">
+            <div class="phil-title">Integration as First-Class Architecture</div>
+            <p class="phil-body">Middleware isn't plumbing. Apache Camel routes encode your business logic in a declarative, observable, testable form. Integration done right is a competitive moat.</p>
+          </div>
+        </div>
+        <div class="philosophy-item">
+          <div class="phil-num">04</div>
+          <div class="phil-content">
+            <div class="phil-title">AI is Infrastructure Now</div>
+            <p class="phil-body">RAG pipelines, vector stores, and LLM orchestration are the new distributed systems challenges. I bring backend rigor — observability, idempotency, SLA thinking — to GenAI engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="about-stats stagger reveal">
+        <div class="stat-block">
+          <div class="stat-n">14+</div>
+          <div class="stat-l">Years Engineering</div>
+          <div class="stat-d">Enterprise middleware & distributed systems</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-n">50+</div>
+          <div class="stat-l">Integrations Shipped</div>
+          <div class="stat-d">Apache Camel, Kafka, REST, SOAP</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-n">∞</div>
+          <div class="stat-l">Messages Processed</div>
+          <div class="stat-d">High-throughput event streaming systems</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-n">3</div>
+          <div class="stat-l">Red Hat Certs</div>
+          <div class="stat-d">Fuse, Middleware, OpenShift</div>
+        </div>
+      </div>
+      <div style="margin-top:2px;background:var(--surface);padding:28px 24px;border:1px solid var(--border)">
+        <div class="section-label" style="margin-bottom:12px">location / availability</div>
+        <div style="font-family:var(--ff-mono);font-size:0.8rem;color:var(--text2);line-height:2">
+          <span style="color:var(--text3)">city:</span> Pune, Maharashtra, India<br>
+          <span style="color:var(--text3)">tz:</span> IST (UTC+5:30)<br>
+          <span style="color:var(--text3)">github:</span> <span style="color:var(--cyan)">kodtodya</span><br>
+          <span style="color:var(--text3)">status:</span> <span style="color:var(--green)">● open to opportunities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     EXPERIENCE
+     ======================================================== -->
+<section id="experience" class="section-pad">
+  <div class="section-label reveal">experience</div>
+  <h2 class="section-title reveal">14 Years of<br>Production Systems</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item current reveal">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-role">Solutions Architect</div>
+          <div class="exp-company">// Senior Enterprise — Middleware & Integration</div>
+        </div>
+        <div class="exp-period">2020 — Present</div>
+      </div>
+      <p class="exp-body">Architecting enterprise-grade integration platforms and distributed systems for large-scale clients. Leading teams on Kafka-first event-driven migrations, OpenShift deployments, and cloud-native middleware modernisation. Designing resilient architectures that process millions of events with sub-100ms P99 latency.</p>
+      <div class="exp-impact">
+        <div class="impact-chip">↑ 10x throughput improvement</div>
+        <div class="impact-chip">99.97% uptime SLA</div>
+        <div class="impact-chip">50+ integration routes</div>
+        <div class="impact-chip">Team of 8 engineers</div>
+        <div class="impact-chip">3 major platform migrations</div>
+      </div>
+      <div class="exp-tech">
+        <div class="tech-badge">Apache Camel</div>
+        <div class="tech-badge">Kafka</div>
+        <div class="tech-badge">Red Hat Fuse</div>
+        <div class="tech-badge">OpenShift</div>
+        <div class="tech-badge">Spring Boot</div>
+        <div class="tech-badge">Camel K</div>
+        <div class="tech-badge">Kubernetes</div>
+        <div class="tech-badge">Quarkus</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-role">Senior Integration Developer</div>
+          <div class="exp-company">// Middleware Specialist — Banking & Telecom</div>
+        </div>
+        <div class="exp-period">2016 — 2020</div>
+      </div>
+      <p class="exp-body">Deep specialisation in Red Hat Fuse and JBoss EAP. Delivered HA Artemis broker topologies with Master/Slave failover, custom Apache Camel DSL components, and complex data-transformation pipelines for banking and telecom verticals processing 2M+ daily transactions.</p>
+      <div class="exp-impact">
+        <div class="impact-chip">2M+ daily transactions</div>
+        <div class="impact-chip">Zero-downtime deployments</div>
+        <div class="impact-chip">HA broker clustering</div>
+      </div>
+      <div class="exp-tech">
+        <div class="tech-badge">Red Hat Fuse</div>
+        <div class="tech-badge">JBoss EAP-7</div>
+        <div class="tech-badge">ActiveMQ Artemis</div>
+        <div class="tech-badge">Apache Camel</div>
+        <div class="tech-badge">Java EE</div>
+        <div class="tech-badge">SOAP/REST</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-role">Middleware Developer</div>
+          <div class="exp-company">// Integration Engineer — ESB & SOA</div>
+        </div>
+        <div class="exp-period">2012 — 2016</div>
+      </div>
+      <p class="exp-body">Built SOA integration layers using Apache Camel and ActiveMQ. Implemented SOAP/REST gateway patterns, message routing, content-based routing, and contributed to enterprise ESB migrations. Published on Red Hat Developer blog.</p>
+      <div class="exp-tech">
+        <div class="tech-badge">Apache Camel</div>
+        <div class="tech-badge">ActiveMQ</div>
+        <div class="tech-badge">Spring</div>
+        <div class="tech-badge">SOA</div>
+        <div class="tech-badge">ESB</div>
+        <div class="tech-badge">Java</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-meta">
+          <div class="exp-role">Software Engineer</div>
+          <div class="exp-company">// Java EE — Enterprise Applications</div>
+        </div>
+        <div class="exp-period">2010 — 2012</div>
+      </div>
+      <p class="exp-body">Foundational Java EE development, discovering messaging systems and integration patterns. Built core skills in JMS, web services, and enterprise application architecture that would define a career in distributed systems.</p>
+      <div class="exp-tech">
+        <div class="tech-badge">Java EE</div>
+        <div class="tech-badge">JMS</div>
+        <div class="tech-badge">Web Services</div>
+        <div class="tech-badge">Oracle DB</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     PROJECTS
+     ======================================================== -->
+<section id="projects" class="section-pad">
+  <div class="section-label reveal">architecture portfolio</div>
+  <h2 class="section-title reveal">Systems I've<br>Designed & Shipped</h2>
+
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured reveal">
+      <div class="project-link">↗</div>
+      <div class="project-num">
+        <span>01 / FEATURED</span>
+        <span class="project-scale">10M+ events/day</span>
+      </div>
+      <div class="project-problem">THE PROBLEM</div>
+      <h3 class="project-title">Enterprise Event-Driven Integration Platform</h3>
+      <p class="project-body">
+        A large enterprise ran 40+ siloed applications exchanging data via brittle point-to-point REST calls. Any downstream failure cascaded catastrophically. The mandate: replace this with a resilient, observable, schema-governed event mesh.
+        <br><br>
+        Designed a Kafka-centric event broker with Apache Camel as the integration runtime. Introduced Avro schemas via Confluent Schema Registry, consumer group topology for parallel processing, dead-letter queues for fault isolation, and Camel K on OpenShift for cloud-native deployment. Implemented a custom Kafka Connect SMT for data normalisation across legacy schemas.
+      </p>
+      <div class="project-metrics">
+        <div class="metric-cell"><div class="metric-v">10M+</div><div class="metric-l">Events / Day</div></div>
+        <div class="metric-cell"><div class="metric-v">&lt;12ms</div><div class="metric-l">P99 Latency</div></div>
+        <div class="metric-cell"><div class="metric-v">99.99%</div><div class="metric-l">SLA Achieved</div></div>
+      </div>
+      <div class="project-arch">
+        <div class="arch-node">Apache Kafka</div>
+        <div class="arch-node">Apache Camel</div>
+        <div class="arch-node">Kafka Connect</div>
+        <div class="arch-node">Schema Registry</div>
+        <div class="arch-node">Camel K</div>
+        <div class="arch-node">OpenShift</div>
+        <div class="arch-node">Prometheus</div>
+        <div class="arch-node">Grafana</div>
+        <div class="arch-node">Dead-Letter Queue</div>
+        <div class="arch-node">Circuit Breaker</div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="project-link">↗</div>
+      <div class="project-num"><span>02</span><span class="project-scale">HA · Zero Downtime</span></div>
+      <div class="project-problem">THE PROBLEM</div>
+      <h3 class="project-title">HA Artemis Broker Cluster in JBoss EAP-7</h3>
+      <p class="project-body">
+        Banking client needed zero-downtime message broker with automatic failover. Configured multiple embedded Artemis brokers in Master/Slave topology inside JBoss EAP-7 containers. Implemented live-backup pairs with shared journal, automatic failover detection, and consumer rebalancing under 2 seconds. Published as a technical article on Red Hat Developer.
+      </p>
+      <div class="project-arch">
+        <div class="arch-node">Artemis</div>
+        <div class="arch-node">JBoss EAP-7</div>
+        <div class="arch-node">Master/Slave HA</div>
+        <div class="arch-node">JMS</div>
+        <div class="arch-node">Shared Journal</div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card reveal">
+      <div class="project-link">↗</div>
+      <div class="project-num"><span>03</span><span class="project-scale">Serverless · K8s Native</span></div>
+      <div class="project-problem">THE PROBLEM</div>
+      <h3 class="project-title">Camel K Serverless Integration on OpenShift</h3>
+      <p class="project-body">
+        Legacy integration routes required full JVM containers per route — wasteful, slow to deploy. Migrated to Camel K with Kamelets: each integration route deploys as a lightweight Kubernetes custom resource. GitOps pipeline with Tekton for zero-touch deployments.
+      </p>
+      <div class="project-arch">
+        <div class="arch-node">Camel K</div>
+        <div class="arch-node">Kamelets</div>
+        <div class="arch-node">Quarkus</div>
+        <div class="arch-node">OpenShift</div>
+        <div class="arch-node">Tekton</div>
+        <div class="arch-node">GitOps</div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card reveal">
+      <div class="project-link">↗</div>
+      <div class="project-num"><span>04</span><span class="project-scale">RAG · LLM Pipeline</span></div>
+      <div class="project-problem">THE PROBLEM</div>
+      <h3 class="project-title">Enterprise RAG System for Internal Knowledge</h3>
+      <p class="project-body">
+        Enterprise had 10TB of documentation locked in PDFs and wikis. Engineers wasted hours on internal search. Built a RAG pipeline: document ingestion → chunking → embedding via OpenAI → pgvector storage → LangChain retrieval → LLM synthesis. Apache Camel orchestrates the ingestion pipeline for new documents.
+      </p>
+      <div class="project-arch">
+        <div class="arch-node">LangChain</div>
+        <div class="arch-node">pgvector</div>
+        <div class="arch-node">OpenAI</div>
+        <div class="arch-node">Apache Camel</div>
+        <div class="arch-node">PostgreSQL</div>
+        <div class="arch-node">FastAPI</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================
+     SYSTEM DESIGN LAB
+     ======================================================== -->
+<section id="sysdesign" class="section-pad">
+  <div class="section-label reveal">system design lab</div>
+  <h2 class="section-title reveal">Distributed Systems<br>Thinking</h2>
+  <p class="section-sub reveal" style="transition-delay:0.1s">Interactive patterns from 14 years of production systems. Click any pattern to see the flow.</p>
+  <div class="sysdesign-grid">
+    <div class="patterns-list stagger reveal">
+      <div class="pattern-item active" data-pattern="0">
+        <div class="pattern-title">Event-Driven Architecture</div>
+        <p class="pattern-desc">Producers emit events, consumers react independently. Temporal decoupling enables horizontal scale and polyglot evolution.</p>
+        <div class="pattern-tag">// kafka · camel · async</div>
+      </div>
+      <div class="pattern-item" data-pattern="1">
+        <div class="pattern-title">CQRS + Event Sourcing</div>
+        <p class="pattern-desc">Separate read and write models. Reconstruct state from event log. Enables temporal queries and audit trails natively.</p>
+        <div class="pattern-tag">// commands · queries · projections</div>
+      </div>
+      <div class="pattern-item" data-pattern="2">
+        <div class="pattern-title">Saga Pattern</div>
+        <p class="pattern-desc">Long-running distributed transactions via choreography. Each service publishes events; compensating transactions handle failures.</p>
+        <div class="pattern-tag">// choreography · compensation</div>
+      </div>
+      <div class="pattern-item" data-pattern="3">
+        <div class="pattern-title">Outbox Pattern</div>
+        <p class="pattern-desc">Atomically write business data and event to same DB transaction. Debezium CDC publishes to Kafka. Eliminates dual-write inconsistency.</p>
+        <div class="pattern-tag">// cdc · debezium · atomicity</div>
+      </div>
+      <div class="pattern-item" data-pattern="4">
+        <div class="pattern-title">Resilience Patterns</div>
+        <p class="pattern-desc">Circuit Breaker, Bulkhead, Retry with exponential backoff, Timeout. Camel implements all natively via resilience4j.</p>
+        <div class="pattern-tag">// resilience4j · camel · fallback</div>
+      </div>
+    </div>
+    <div>
+      <canvas id="flow-canvas" width="520" height="420"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     GENAI SECTION
+     ======================================================== -->
+<section id="genai" class="section-pad">
+  <div class="section-label reveal">genai engineering</div>
+  <h2 class="section-title reveal">AI Systems With<br>Backend Rigor</h2>
+  <p class="section-sub reveal" style="transition-delay:0.1s">
+    Applying distributed systems thinking to LLM pipelines: observability, fault tolerance, idempotency, and SLA guarantees.
+  </p>
+  <div class="genai-canvas-wrap reveal" style="transition-delay:0.2s">
+    <canvas id="genai-canvas"></canvas>
+  </div>
+  <div class="genai-stack stagger reveal" style="margin-top:2px">
+    <div class="genai-block">
+      <div class="genai-block-icon">📥</div>
+      <div class="genai-block-title">Ingestion Pipeline</div>
+      <p class="genai-block-body">Apache Camel routes orchestrate document ingestion from S3, SharePoint, DBs. Chunking strategies, metadata extraction, deduplication via hash comparison.</p>
+    </div>
+    <div class="genai-block">
+      <div class="genai-block-icon">🔢</div>
+      <div class="genai-block-title">Embedding & Indexing</div>
+      <p class="genai-block-body">OpenAI / Hugging Face embeddings. pgvector & Weaviate as vector stores. Incremental indexing with Kafka for real-time document updates.</p>
+    </div>
+    <div class="genai-block">
+      <div class="genai-block-icon">🔍</div>
+      <div class="genai-block-title">RAG Retrieval</div>
+      <p class="genai-block-body">Semantic search with cosine similarity. Hybrid dense+sparse retrieval. LangChain orchestration. Contextual re-ranking before LLM synthesis.</p>
+    </div>
+    <div class="genai-block">
+      <div class="genai-block-icon">🤖</div>
+      <div class="genai-block-title">LLM Orchestration</div>
+      <p class="genai-block-body">LangChain agents, tool calling, prompt engineering. Response caching with Redis. Fallback chains. Token usage monitoring and cost controls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SKILLS CONSTELLATION
+     ======================================================== -->
+<section id="skills" class="section-pad">
+  <div class="section-label reveal">skills · technology</div>
+  <h2 class="section-title reveal">The Technology<br>Ecosystem</h2>
+  <canvas id="skills-canvas" class="reveal" style="transition-delay:0.2s"></canvas>
+  <div class="skills-legend stagger reveal" style="margin-top:2px;transition-delay:0.3s">
+    <div class="legend-cat">
+      <div class="legend-cat-title" style="color:var(--cyan)">Backend</div>
+      <div class="legend-items">
+        <span class="legend-item">Java</span><span class="legend-item">Spring Boot</span>
+        <span class="legend-item">Apache Camel</span><span class="legend-item">Kafka</span>
+        <span class="legend-item">PostgreSQL</span><span class="legend-item">Redis</span>
+        <span class="legend-item">Microservices</span>
+      </div>
+    </div>
+    <div class="legend-cat">
+      <div class="legend-cat-title" style="color:var(--purple2)">Cloud & Infra</div>
+      <div class="legend-items">
+        <span class="legend-item">AWS</span><span class="legend-item">OpenShift</span>
+        <span class="legend-item">Kubernetes</span><span class="legend-item">Docker</span>
+        <span class="legend-item">Red Hat Fuse</span><span class="legend-item">Quarkus</span>
+      </div>
+    </div>
+    <div class="legend-cat">
+      <div class="legend-cat-title" style="color:var(--green)">AI / GenAI</div>
+      <div class="legend-items">
+        <span class="legend-item">LangChain</span><span class="legend-item">pgvector</span>
+        <span class="legend-item">RAG</span><span class="legend-item">OpenAI API</span>
+        <span class="legend-item">Python</span><span class="legend-item">Weaviate</span>
+      </div>
+    </div>
+    <div class="legend-cat">
+      <div class="legend-cat-title" style="color:var(--orange)">Frontend</div>
+      <div class="legend-items">
+        <span class="legend-item">React</span><span class="legend-item">Next.js</span>
+        <span class="legend-item">TypeScript</span><span class="legend-item">Three.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     BLOG
+     ======================================================== -->
+<section id="blog" class="section-pad">
+  <div class="section-label reveal">insights · articles</div>
+  <h2 class="section-title reveal">Architecture<br>Thinking</h2>
+  <div class="blog-grid">
+    <a href="https://developers.redhat.com/blog/2017/10/19/start-multiple-artemis-brokers-inside-red-hat-jboss-eap-7-container-masterslave-fashion" target="_blank" class="blog-card reveal">
+      <div class="blog-card-accent"></div>
+      <div class="blog-tag"><span style="color:var(--cyan)">●</span> RED HAT DEVELOPER</div>
+      <div class="blog-card-title">Multiple Artemis Brokers in EAP-7 Master/Slave Fashion</div>
+      <p class="blog-excerpt">A deep-dive into configuring multiple embedded Artemis brokers inside a JBoss EAP-7 container for high-availability messaging with automatic failover.</p>
+      <div class="blog-footer">
+        <div class="blog-date">OCT 2017</div>
+        <div class="blog-arrow">↗</div>
+      </div>
+    </a>
+    <div class="blog-card reveal" style="transition-delay:0.1s">
+      <div class="blog-card-accent"></div>
+      <div class="blog-tag"><span style="color:var(--purple2)">●</span> DISTRIBUTED SYSTEMS</div>
+      <div class="blog-card-title">Why Event-Driven Beats Request-Response at Scale</div>
+      <p class="blog-excerpt">At 10x load, synchronous REST calls become a liability. Event-driven architecture with Kafka provides back-pressure, temporal decoupling, and natural audit trails that REST can't.</p>
+      <div class="blog-footer">
+        <div class="blog-date">COMING SOON</div>
+        <div class="blog-arrow">↗</div>
+      </div>
+    </div>
+    <div class="blog-card reveal" style="transition-delay:0.2s">
+      <div class="blog-card-accent"></div>
+      <div class="blog-tag"><span style="color:var(--green)">●</span> GENAI ENGINEERING</div>
+      <div class="blog-card-title">Building Production-Grade RAG with Apache Camel</div>
+      <p class="blog-excerpt">Applying enterprise integration patterns to LLM pipelines. How Apache Camel's routing DSL makes ingestion pipelines observable, testable, and fault-tolerant.</p>
+      <div class="blog-footer">
+        <div class="blog-date">COMING SOON</div>
+        <div class="blog-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     CONTACT
+     ======================================================== -->
+<section id="contact" class="section-pad">
+  <div class="section-label reveal">contact · connect</div>
+  <h2 class="section-title reveal">Let's Build<br>Something Resilient</h2>
+  <div class="contact-grid" style="margin-top:48px">
+    <div class="reveal">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-title">avadhut@kodtodya ~ bash</div>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="contact-links">
+        <a href="https://github.com/kodtodya" target="_blank" class="contact-link">
+          <div>
+            <div class="cl-label">GitHub</div>
+            <div class="cl-value">github.com/kodtodya</div>
+          </div>
+          <div class="cl-arrow">↗</div>
+        </a>
+        <a href="https://developers.redhat.com/author/avadhut-lele" target="_blank" class="contact-link">
+          <div>
+            <div class="cl-label">Red Hat Developer</div>
+            <div class="cl-value">Published Articles</div>
+          </div>
+          <div class="cl-arrow">↗</div>
+        </a>
+        <a href="https://kodtodya.github.io" target="_blank" class="contact-link">
+          <div>
+            <div class="cl-label">Portfolio</div>
+            <div class="cl-value">kodtodya.github.io</div>
+          </div>
+          <div class="cl-arrow">↗</div>
+        </a>
+        <a href="mailto:avadhut@kodtodya.dev" class="contact-link">
+          <div>
+            <div class="cl-label">Email</div>
+            <div class="cl-value">Reach out directly</div>
+          </div>
+          <div class="cl-arrow">↗</div>
+        </a>
+      </div>
+      <div class="availability-card">
+        <div class="avail-dot"></div>
+        <div class="avail-text">Available for consulting, architecture reviews, and new opportunities · Pune, India · IST</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">© 2024 <span>Avadhut Lele</span> · kodtodya · Pune, India</div>
+  <div class="footer-right">
+    <a href="https://github.com/kodtodya" target="_blank">GitHub</a>
+    <a href="https://developers.redhat.com/author/avadhut-lele" target="_blank">Red Hat Dev</a>
+    <a href="#hero">↑ Top</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   LOADER
+   ============================================================ */
+(function(){
+  const pct = document.getElementById('loader-pct');
+  let n = 0;
+  const iv = setInterval(()=>{
+    n += Math.random()*15;
+    if(n>100) n=100;
+    pct.textContent = Math.floor(n) + '%';
+    if(n===100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        document.getElementById('loader').classList.add('out');
+        // Animate HUD fills
+        document.querySelectorAll('.hud-fill').forEach(el=>{
+          const w = getComputedStyle(el).getPropertyValue('--w');
+          el.style.width = w || '80%';
+        });
+        // Start HUD counters
+        animCounter('hud-throughput',0,124700,1800,'');
+        animCounter('hud-latency',0,8.3,1500,'');
+      }, 300);
+    }
+  }, 40);
+  function animCounter(id,from,to,dur,suffix){
+    const el = document.getElementById(id); if(!el) return;
+    const start = performance.now();
+    const isFloat = !Number.isInteger(to);
+    function step(now){
+      const p = Math.min((now-start)/dur,1);
+      const v = from + (to-from)*easeOut(p);
+      el.textContent = isFloat ? v.toFixed(1)+suffix : Math.floor(v).toLocaleString()+suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+})();
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const aura = document.getElementById('cursor-aura');
+const trail = document.getElementById('cursor-trail');
+let mx=0,my=0,ax=0,ay=0,tx=0,ty=0;
+document.addEventListener('mousemove', e=>{mx=e.clientX;my=e.clientY});
+function animCursor(){
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  ax+=(mx-ax)*0.14; ay+=(my-ay)*0.14;
+  aura.style.left=ax+'px'; aura.style.top=ay+'px';
+  tx+=(mx-tx)*0.06; ty+=(my-ty)*0.06;
+  trail.style.left=tx+'px'; trail.style.top=ty+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,.project-card,.pattern-item,.blog-card,.contact-link,.exp-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ============================================================
+   NAV SCROLL
+   ============================================================ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+},{ passive:true });
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el=>revealObs.observe(el));
+
+/* ============================================================
+   HERO THREE.JS — DISTRIBUTED TOPOLOGY
+   ============================================================ */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setClearColor(0x000000,0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,0.1,500);
+  camera.position.set(0,0,28);
+
+  // --- Ambient lighting
+  scene.add(new THREE.AmbientLight(0x002244,0.5));
+  const pointLight = new THREE.PointLight(0x00d9ff,2,60);
+  pointLight.position.set(0,5,15);
+  scene.add(pointLight);
+
+  // --- Background particle cloud
+  const bgGeo = new THREE.BufferGeometry();
+  const bgCount = 2000;
+  const bgPos = new Float32Array(bgCount*3);
+  const bgCol = new Float32Array(bgCount*3);
+  for(let i=0;i<bgCount;i++){
+    bgPos[i*3]=(Math.random()-0.5)*120;
+    bgPos[i*3+1]=(Math.random()-0.5)*80;
+    bgPos[i*3+2]=(Math.random()-0.5)*60-10;
+    const t=Math.random();
+    bgCol[i*3]=t<0.5?0:0.48;
+    bgCol[i*3+1]=t<0.5?0.85:0.22;
+    bgCol[i*3+2]=t<0.5?1:0.93;
+  }
+  bgGeo.setAttribute('position',new THREE.BufferAttribute(bgPos,3));
+  bgGeo.setAttribute('color',new THREE.BufferAttribute(bgCol,3));
+  scene.add(new THREE.Points(bgGeo,new THREE.PointsMaterial({size:0.12,vertexColors:true,transparent:true,opacity:0.5})));
+
+  // --- Service nodes
+  const nodeData=[
+    {x:-8,y:3,z:-2,name:'Kafka',color:0x00d9ff,size:0.7},
+    {x:0,y:0,z:0,name:'Camel',color:0x7c3aed,size:0.9},
+    {x:8,y:-1,z:-1,name:'OpenShift',color:0x00d9ff,size:0.65},
+    {x:-5,y:-4,z:1,name:'PostgreSQL',color:0x4a90d9,size:0.55},
+    {x:4,y:4,z:-2,name:'Redis',color:0xff4444,size:0.5},
+    {x:-12,y:-1,z:-3,name:'Producer',color:0x00ff88,size:0.45},
+    {x:12,y:2,z:-3,name:'Consumer',color:0x00ff88,size:0.45},
+    {x:2,y:-5,z:1,name:'Quarkus',color:0xa855f7,size:0.5},
+    {x:-3,y:5,z:-1,name:'Schema Reg',color:0xffaa00,size:0.45},
+  ];
+
+  const nodeMeshes = nodeData.map(n=>{
+    const geo = new THREE.IcosahedronGeometry(n.size,1);
+    const mat = new THREE.MeshPhongMaterial({
+      color:n.color,emissive:n.color,emissiveIntensity:0.3,
+      wireframe:false,transparent:true,opacity:0.9,
+      shininess:100
+    });
+    const mesh = new THREE.Mesh(geo,mat);
+    mesh.position.set(n.x,n.y,n.z);
+    mesh.userData={...n,phase:Math.random()*Math.PI*2,speed:0.006+Math.random()*0.006};
+    scene.add(mesh);
+
+    // Glow ring
+    const ringGeo = new THREE.TorusGeometry(n.size*1.5,0.03,8,32);
+    const ringMat = new THREE.MeshBasicMaterial({color:n.color,transparent:true,opacity:0.3});
+    const ring = new THREE.Mesh(ringGeo,ringMat);
+    ring.rotation.x=Math.PI/2;
+    mesh.add(ring);
+
+    return mesh;
+  });
+
+  // --- Edges between nodes
+  const edgePairs=[[0,1],[1,2],[0,3],[1,4],[2,7],[0,5],[2,6],[1,8],[3,1],[4,2]];
+  const edgeLines=edgePairs.map(([a,b])=>{
+    const posA=nodeData[a];const posB=nodeData[b];
+    const points=[new THREE.Vector3(posA.x,posA.y,posA.z),new THREE.Vector3(posB.x,posB.y,posB.z)];
+    const geo=new THREE.BufferGeometry().setFromPoints(points);
+    const mat=new THREE.LineBasicMaterial({color:0x00d9ff,transparent:true,opacity:0.12});
+    const line=new THREE.Line(geo,mat);
+    scene.add(line);
+    return{line,a,b};
+  });
+
+  // --- Data stream particles on edges
+  const streamParticles=[];
+  edgePairs.forEach(([a,b])=>{
+    for(let i=0;i<3;i++){
+      const geo=new THREE.SphereGeometry(0.07,4,4);
+      const mat=new THREE.MeshBasicMaterial({color:0x00d9ff});
+      const mesh=new THREE.Mesh(geo,mat);
+      scene.add(mesh);
+      streamParticles.push({mesh,a,b,t:Math.random(),speed:0.003+Math.random()*0.004});
+    }
+  });
+
+  // --- Central orbit ring
+  const orbitGeo=new THREE.TorusGeometry(6,0.02,4,80);
+  const orbitMat=new THREE.MeshBasicMaterial({color:0x7c3aed,transparent:true,opacity:0.2});
+  scene.add(new THREE.Mesh(orbitGeo,orbitMat));
+
+  // --- Mouse parallax
+  let mousePX=0,mousePY=0;
+  document.addEventListener('mousemove',e=>{
+    mousePX=(e.clientX/window.innerWidth-0.5)*0.3;
+    mousePY=(e.clientY/window.innerHeight-0.5)*-0.2;
+  });
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.006;
+
+    // Camera sway
+    camera.position.x+=(mousePX*4-camera.position.x)*0.04;
+    camera.position.y+=(mousePY*3-camera.position.y)*0.04;
+    camera.lookAt(0,0,0);
+
+    // Node float & rotate
+    nodeMeshes.forEach(m=>{
+      m.rotation.x+=m.userData.speed*0.7;
+      m.rotation.y+=m.userData.speed;
+      m.position.y+=Math.sin(t*0.8+m.userData.phase)*0.006;
+    });
+
+    // Stream particle travel
+    streamParticles.forEach(sp=>{
+      sp.t+=sp.speed;
+      if(sp.t>1) sp.t=0;
+      const pA=nodeData[sp.a];const pB=nodeData[sp.b];
+      sp.mesh.position.x=pA.x+(pB.x-pA.x)*sp.t;
+      sp.mesh.position.y=pA.y+(pB.y-pA.y)*sp.t;
+      sp.mesh.position.z=pA.z+(pB.z-pA.z)*sp.t;
+      sp.mesh.material.opacity=Math.sin(sp.t*Math.PI)*0.8;
+    });
+
+    // Pulse edges
+    edgeLines.forEach((e,i)=>{
+      e.line.material.opacity=0.06+Math.sin(t*1.5+i)*0.05;
+    });
+
+    // Drift background
+    for(let i=0;i<bgCount;i+=4){
+      bgPos[i*3+1]+=0.003;
+      if(bgPos[i*3+1]>40) bgPos[i*3+1]=-40;
+    }
+    bgGeo.attributes.position.needsUpdate=true;
+
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+})();
+
+/* ============================================================
+   FLOW CANVAS — System Design Patterns
+   ============================================================ */
+(function(){
+  const canvas=document.getElementById('flow-canvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  let activePattern=0;
+  let t=0;
+  let particles=[];
+
+  const patterns=[
+    // 0: Event-Driven
+    {
+      nodes:[
+        {x:60,y:210,label:'Producer',color:'#00ff88'},
+        {x:220,y:210,label:'Kafka',color:'#00d9ff'},
+        {x:380,y:120,label:'Consumer A',color:'#00d9ff'},
+        {x:380,y:210,label:'Consumer B',color:'#00d9ff'},
+        {x:380,y:300,label:'Consumer C',color:'#00d9ff'},
+      ],
+      edges:[[0,1],[1,2],[1,3],[1,4]],
+      title:'Event-Driven Architecture'
+    },
+    // 1: CQRS
+    {
+      nodes:[
+        {x:60,y:210,label:'Client',color:'#a855f7'},
+        {x:220,y:120,label:'Commands',color:'#ff6b35'},
+        {x:220,y:300,label:'Queries',color:'#00d9ff'},
+        {x:380,y:120,label:'Write DB',color:'#ff6b35'},
+        {x:380,y:300,label:'Read DB',color:'#00d9ff'},
+        {x:520,y:120,label:'Event Store',color:'#00ff88'},
+      ],
+      edges:[[0,1],[0,2],[1,3],[2,4],[3,5]],
+      title:'CQRS + Event Sourcing'
+    },
+    // 2: Saga
+    {
+      nodes:[
+        {x:60,y:210,label:'Order Svc',color:'#00d9ff'},
+        {x:200,y:210,label:'Payment Svc',color:'#00ff88'},
+        {x:340,y:210,label:'Inventory',color:'#a855f7'},
+        {x:200,y:340,label:'Compensate',color:'#ff4444'},
+      ],
+      edges:[[0,1],[1,2],[2,3],[3,0]],
+      title:'Saga Pattern'
+    },
+    // 3: Outbox
+    {
+      nodes:[
+        {x:60,y:160,label:'Service',color:'#00d9ff'},
+        {x:220,y:160,label:'DB + Outbox',color:'#4a90d9'},
+        {x:380,y:160,label:'Debezium CDC',color:'#ffaa00'},
+        {x:520,y:160,label:'Kafka',color:'#00d9ff'},
+        {x:520,y:300,label:'Consumers',color:'#00ff88'},
+      ],
+      edges:[[0,1],[1,2],[2,3],[3,4]],
+      title:'Outbox Pattern'
+    },
+    // 4: Resilience
+    {
+      nodes:[
+        {x:60,y:210,label:'Caller',color:'#00d9ff'},
+        {x:240,y:210,label:'Circuit Breaker',color:'#ff6b35'},
+        {x:420,y:120,label:'Primary',color:'#00ff88'},
+        {x:420,y:300,label:'Fallback',color:'#a855f7'},
+      ],
+      edges:[[0,1],[1,2],[1,3]],
+      title:'Resilience Patterns'
+    }
+  ];
+
+  function spawnParticles(pattern){
+    particles=[];
+    pattern.edges.forEach(([a,b])=>{
+      for(let i=0;i<4;i++){
+        particles.push({a,b,t:Math.random(),speed:0.004+Math.random()*0.004});
+      }
+    });
+  }
+  spawnParticles(patterns[0]);
+
+  document.querySelectorAll('.pattern-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.pattern-item').forEach(p=>p.classList.remove('active'));
+      el.classList.add('active');
+      activePattern=+el.dataset.pattern;
+      spawnParticles(patterns[activePattern]);
+    });
+  });
+
+  function drawNode(x,y,label,color,isActive){
+    const r=24;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=isActive?color+'22':'rgba(12,16,37,0.9)';
+    ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
+
+    const glow=ctx.createRadialGradient(x,y,0,x,y,r*2);
+    glow.addColorStop(0,color+'30');glow.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(x,y,r*2,0,Math.PI*2);
+    ctx.fillStyle=glow;ctx.fill();
+
+    ctx.fillStyle=color;
+    ctx.font=`500 9px 'JetBrains Mono',monospace`;
+    ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText(label,x,y+r+6);
+  }
+
+  function draw(){
+    t+=0.016;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0b0f1e';ctx.fillRect(0,0,W,H);
+
+    const p=patterns[activePattern];
+
+    // Grid
+    ctx.strokeStyle='rgba(255,255,255,0.025)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+
+    // Title
+    ctx.fillStyle='rgba(0,217,255,0.5)';
+    ctx.font=`400 10px 'JetBrains Mono',monospace`;
+    ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('// '+p.title,12,10);
+
+    // Edges
+    p.edges.forEach(([a,b])=>{
+      const pA=p.nodes[a],pB=p.nodes[b];
+      ctx.beginPath();ctx.moveTo(pA.x,pA.y);ctx.lineTo(pB.x,pB.y);
+      ctx.strokeStyle='rgba(0,217,255,0.1)';ctx.lineWidth=1;ctx.stroke();
+
+      // Arrow
+      const angle=Math.atan2(pB.y-pA.y,pB.x-pA.x);
+      const ax2=pB.x-Math.cos(angle)*28,ay2=pB.y-Math.sin(angle)*28;
+      ctx.beginPath();
+      ctx.moveTo(ax2,ay2);
+      ctx.lineTo(ax2-8*Math.cos(angle-0.4),ay2-8*Math.sin(angle-0.4));
+      ctx.lineTo(ax2-8*Math.cos(angle+0.4),ay2-8*Math.sin(angle+0.4));
+      ctx.closePath();
+      ctx.fillStyle='rgba(0,217,255,0.3)';ctx.fill();
+    });
+
+    // Stream particles
+    particles.forEach(sp=>{
+      sp.t+=sp.speed;
+      if(sp.t>1) sp.t=0;
+      const pA=p.nodes[sp.a],pB=p.nodes[sp.b];
+      const px=pA.x+(pB.x-pA.x)*sp.t;
+      const py=pA.y+(pB.y-pA.y)*sp.t;
+      const alpha=Math.sin(sp.t*Math.PI);
+      const g=ctx.createRadialGradient(px,py,0,px,py,8);
+      g.addColorStop(0,`rgba(0,217,255,${alpha})`);g.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(px,py,8,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+      ctx.beginPath();ctx.arc(px,py,2.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${alpha*0.9})`;ctx.fill();
+    });
+
+    // Nodes
+    p.nodes.forEach((n,i)=>drawNode(n.x,n.y,n.label,n.color,true));
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============================================================
+   GENAI CANVAS — RAG Pipeline Flow
+   ============================================================ */
+(function(){
+  const canvas=document.getElementById('genai-canvas');
+  if(!canvas) return;
+  const wrap=canvas.parentElement;
+  canvas.width=wrap.offsetWidth;canvas.height=wrap.offsetHeight;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  const stages=[
+    {x:W*0.1, y:H*0.5, label:'Documents\n(PDF/DB/S3)', color:'#00ff88',w:90},
+    {x:W*0.28,y:H*0.5, label:'Apache Camel\nIngestion', color:'#00d9ff',w:90},
+    {x:W*0.46,y:H*0.5, label:'Chunk &\nEmbed', color:'#7c3aed',w:90},
+    {x:W*0.64,y:H*0.5, label:'pgvector\nStore', color:'#4a90d9',w:90},
+    {x:W*0.82,y:H*0.5, label:'RAG\nRetrieval', color:'#a855f7',w:90},
+    {x:W*0.64,y:H*0.18,label:'LLM\n(OpenAI)', color:'#ffaa00',w:80},
+    {x:W*0.82,y:H*0.18,label:'Response\nCache', color:'#ff6b35',w:80},
+  ];
+  const edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]];
+  const particles=[];
+  edges.forEach(([a,b])=>{
+    for(let i=0;i<3;i++) particles.push({a,b,t:i/3,speed:0.003+Math.random()*0.003});
+  });
+
+  let t=0;
+  function draw(){
+    t+=0.015;
+    ctx.clearRect(0,0,W,H);
+
+    // Background grid
+    ctx.strokeStyle='rgba(0,217,255,0.03)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    for(let y=0;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+
+    // Header label
+    ctx.font=`300 11px 'JetBrains Mono',monospace`;
+    ctx.fillStyle='rgba(0,217,255,0.4)';
+    ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('// RAG Pipeline Architecture · Apache Camel Orchestration',16,16);
+
+    // Edges
+    edges.forEach(([a,b])=>{
+      const sA=stages[a],sB=stages[b];
+      ctx.beginPath();ctx.moveTo(sA.x,sA.y);ctx.lineTo(sB.x,sB.y);
+      ctx.strokeStyle='rgba(0,217,255,0.12)';ctx.lineWidth=2;
+      ctx.setLineDash([6,6]);ctx.lineDashOffset=-t*20;
+      ctx.stroke();ctx.setLineDash([]);
+    });
+
+    // Particles
+    particles.forEach(sp=>{
+      sp.t+=sp.speed;
+      if(sp.t>1) sp.t=0;
+      const sA=stages[sp.a],sB=stages[sp.b];
+      const px=sA.x+(sB.x-sA.x)*sp.t;
+      const py=sA.y+(sB.y-sA.y)*sp.t;
+      const al=Math.sin(sp.t*Math.PI)*0.9;
+      ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,217,255,${al})`;ctx.fill();
+      ctx.beginPath();ctx.arc(px,py,2,0,Math.PI*2);
+      ctx.fillStyle='white';ctx.globalAlpha=al;ctx.fill();ctx.globalAlpha=1;
+    });
+
+    // Stage nodes
+    stages.forEach((s,i)=>{
+      const pulse=1+Math.sin(t*1.5+i*0.8)*0.08;
+      const r=s.w/2*0.7*pulse;
+
+      // Outer glow
+      const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,r*2.5);
+      g.addColorStop(0,s.color+'22');g.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(s.x,s.y,r*2.5,0,Math.PI*2);
+      ctx.fillStyle=g;ctx.fill();
+
+      // Hex shape
+      ctx.beginPath();
+      for(let k=0;k<6;k++){
+        const angle=k*Math.PI/3-Math.PI/6;
+        const x2=s.x+r*Math.cos(angle),y2=s.y+r*Math.sin(angle);
+        k===0?ctx.moveTo(x2,y2):ctx.lineTo(x2,y2);
+      }
+      ctx.closePath();
+      ctx.fillStyle=s.color+'18';ctx.fill();
+      ctx.strokeStyle=s.color;ctx.lineWidth=1.5;ctx.stroke();
+
+      // Label
+      ctx.fillStyle=s.color;
+      ctx.font=`400 9.5px 'JetBrains Mono',monospace`;
+      ctx.textAlign='center';ctx.textBaseline='top';
+      const lines=s.label.split('\n');
+      lines.forEach((ln,li)=>ctx.fillText(ln,s.x,s.y+r+6+li*14));
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  window.addEventListener('resize',()=>{
+    canvas.width=wrap.offsetWidth;canvas.height=wrap.offsetHeight;
+  });
+})();
+
+/* ============================================================
+   SKILLS CONSTELLATION CANVAS
+   ============================================================ */
+(function(){
+  const canvas=document.getElementById('skills-canvas');
+  if(!canvas) return;
+  canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+
+  const categories=[
+    {name:'Backend',color:'#00d9ff',skills:['Java','Spring Boot','Apache Camel','Kafka','PostgreSQL','Redis','REST API','JMS']},
+    {name:'Cloud',color:'#a855f7',skills:['OpenShift','Kubernetes','Docker','AWS','Red Hat Fuse','Quarkus','Camel K']},
+    {name:'AI/GenAI',color:'#00ff88',skills:['LangChain','pgvector','RAG','OpenAI','Python','Weaviate','LLMs']},
+    {name:'Frontend',color:'#ff6b35',skills:['React','Next.js','TypeScript','Three.js']},
+  ];
+
+  const nodes=[];
+  const cx=W/2,cy=H/2;
+
+  // Centre node
+  nodes.push({x:cx,y:cy,label:'Avadhut\nLele',color:'#ffffff',size:18,category:-1,vx:0,vy:0,fixed:true});
+
+  // Category nodes in ring
+  const catR=Math.min(W,H)*0.28;
+  categories.forEach((cat,ci)=>{
+    const angle=(ci/categories.length)*Math.PI*2-Math.PI/2;
+    const nx=cx+catR*Math.cos(angle);
+    const ny=cy+catR*Math.sin(angle);
+    nodes.push({x:nx,y:ny,label:cat.name,color:cat.color,size:13,category:ci,vx:0,vy:0,fixed:true,isCat:true});
+
+    // Skill nodes
+    const skillR=Math.min(W,H)*0.16;
+    cat.skills.forEach((s,si)=>{
+      const sa=angle+(si-cat.skills.length/2)*(0.55/(cat.skills.length||1));
+      const sk_x=nx+skillR*Math.cos(sa)+(Math.random()-0.5)*20;
+      const sk_y=ny+skillR*Math.sin(sa)+(Math.random()-0.5)*20;
+      nodes.push({x:sk_x,y:sk_y,label:s,color:cat.color,size:6,category:ci,vx:0,vy:0,fixed:false});
+    });
+  });
+
+  let hoveredNode=null;
+  canvas.addEventListener('mousemove',e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(canvas.width/rect.width);
+    const my=(e.clientY-rect.top)*(canvas.height/rect.height);
+    hoveredNode=null;
+    nodes.forEach(n=>{if(Math.hypot(n.x-mx,n.y-my)<n.size+10) hoveredNode=n;});
+  });
+  canvas.addEventListener('mouseleave',()=>hoveredNode=null);
+
+  let t=0;
+  function draw(){
+    t+=0.008;
+    ctx.clearRect(0,0,W,H);
+
+    // Lines from centre to categories
+    nodes.forEach((n,i)=>{
+      if(n.isCat){
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);
+        ctx.strokeStyle=n.color+'30';ctx.lineWidth=1;ctx.stroke();
+      }
+    });
+
+    // Lines from categories to skills
+    nodes.forEach(n=>{
+      if(!n.isCat&&n.category>=0){
+        const catNode=nodes.find(m=>m.isCat&&m.category===n.category);
+        if(catNode){
+          ctx.beginPath();ctx.moveTo(catNode.x,catNode.y);ctx.lineTo(n.x,n.y);
+          ctx.strokeStyle=n.color+'18';ctx.lineWidth=0.8;ctx.stroke();
+        }
+      }
+    });
+
+    // Float non-fixed nodes
+    nodes.forEach((n,i)=>{
+      if(!n.fixed){
+        n.x+=Math.sin(t*0.6+i*1.3)*0.15;
+        n.y+=Math.cos(t*0.5+i*1.1)*0.15;
+      }
+    });
+
+    // Draw nodes
+    nodes.forEach(n=>{
+      const isHov=hoveredNode===n;
+      const r=isHov?n.size*1.5:n.size;
+      const pulse=n.isCat||n.category===-1?1+Math.sin(t*2+n.category*1.5)*0.08:1;
+
+      // Glow
+      const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3);
+      g.addColorStop(0,n.color+(n.category===-1?'44':'25'));g.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(n.x,n.y,r*3,0,Math.PI*2);
+      ctx.fillStyle=g;ctx.fill();
+
+      // Node
+      ctx.beginPath();ctx.arc(n.x,n.y,r*pulse,0,Math.PI*2);
+      ctx.fillStyle=isHov?n.color:n.color+(n.size>10?'cc':'88');
+      ctx.fill();
+
+      // Label
+      ctx.fillStyle=isHov||n.size>10?n.color:'rgba(255,255,255,0.5)';
+      ctx.font=`${n.size>10?'600':'400'} ${n.size>10?10:8.5}px 'JetBrains Mono',monospace`;
+      ctx.textAlign='center';ctx.textBaseline='top';
+      const lines=n.label.split('\n');
+      lines.forEach((ln,li)=>ctx.fillText(ln,n.x,n.y+r*pulse+5+li*12));
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============================================================
+   PROJECT CARD MOUSE GLOW
+   ============================================================ */
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    card.style.setProperty('--mx',`${e.clientX-rect.left}px`);
+    card.style.setProperty('--my',`${e.clientY-rect.top}px`);
+  });
+});
+
+/* ============================================================
+   TERMINAL TYPEWRITER
+   ============================================================ */
+(function(){
+  const body=document.getElementById('terminal-body');
+  if(!body) return;
+  const lines=[
+    {prompt:'$',cmd:'whoami',delay:500},
+    {output:'avadhut.lele',color:'cyan',delay:800},
+    {prompt:'$',cmd:'cat specialisation.txt',delay:1200},
+    {output:'distributed-systems | kafka | apache-camel',color:'',delay:1600},
+    {output:'event-driven-architecture | genai | cloud-native',color:'',delay:1700},
+    {prompt:'$',cmd:'ping opportunity@open',delay:2200},
+    {output:'PING opportunity... 0ms — Available!',color:'green',delay:2600},
+    {prompt:'$',cmd:'echo $LOCATION',delay:3000},
+    {output:'Pune, India (IST, UTC+5:30)',color:'cyan',delay:3300},
+    {prompt:'$',cmd:'ls certifications/',delay:3800},
+    {output:'red-hat-fuse/  red-hat-middleware/  openshift/',color:'',delay:4200},
+    {prompt:'$',cmd:'_',delay:4600,cursor:true},
+  ];
+
+  lines.forEach(l=>{
+    setTimeout(()=>{
+      const div=document.createElement('div');div.className='t-line';
+      if(l.prompt){
+        div.innerHTML=`<span class="t-prompt">${l.prompt}</span><span class="t-cmd"> ${l.cmd||''}</span>`;
+      } else if(l.cursor){
+        div.innerHTML=`<span class="t-prompt">$</span><span class="t-cursor"></span>`;
+      } else {
+        div.innerHTML=`<span class="t-output ${l.color||''}">${l.output}</span>`;
+      }
+      body.appendChild(div);
+      body.scrollTop=body.scrollHeight;
+    },l.delay);
+  });
+})();
+
+/* ============================================================
+   SMOOTH SCROLL LENIS-LIKE (pure JS)
+   ============================================================ */
+let lastScroll=0;
+window.addEventListener('scroll',()=>{lastScroll=window.scrollY},{passive:true});
+
+</script>
+</body>
+</html>
